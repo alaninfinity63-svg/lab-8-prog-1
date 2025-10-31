@@ -1,3 +1,4 @@
+import java.util.HashMap;
 /**
  * Class Room - a room in an adventure game.
  *
@@ -15,11 +16,7 @@
 public class Room 
 {
     public String description;
-    public Room northExit;
-    public Room southExit;
-    public Room eastExit;
-    public Room westExit;
-
+    HashMap<String,Room> exits;
     /**
      * Create a room described "description". Initially, it has no exits. 
      * "description" is something like "a kitchen" or "an open court yard".
@@ -28,6 +25,7 @@ public class Room
     public Room(String description) 
     {
         this.description = description;
+        exits= new  HashMap<String,Room>();
     }
 
     /**
@@ -38,22 +36,30 @@ public class Room
      * @param south The south exit.
      * @param west The west exit.
      */
-    public void setExits(Room north, Room east, Room south, Room west) 
+    public void setExits(String direction,Room neighbor) 
     {
-        if(north != null) {
-            northExit = north;
-        }
-        if(east != null) {
-            eastExit = east;
-        }
-        if(south != null) {
-            southExit = south;
-        }
-        if(west != null) {
-            westExit = west;
-        }
+      exits.put(direction, neighbor)   ;                                                 
     }
+    
+ public Room getExit(String direction)
+    {
+       return exits.get(direction );
+    }
+    /** * Return a description of the room’s exits,
+* for example, "Exits: north west".
+* @return A description of the available exits. */
 
+public String getExitString(){
+     String[] directions = {"north","east","south","west"};
+     String exits ="Exit:";
+     for(int index=0; index<directions.length;index++){
+         if(getExit(directions[index])!=null){
+             exits=exits+" "+directions[index];
+         }
+         
+     }
+     return exits;
+}
     /**
      * @return The description of the room.
      */
